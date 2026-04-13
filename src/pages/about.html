@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О расширении — Twitch Bonus Auto-Collector</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      color: #efeff1;
+      background: #0e0e10;
+      line-height: 1.5;
+    }
+    h1 { font-size: 1.35rem; margin-top: 0; }
+    h2 { font-size: 1.05rem; margin-top: 1.75rem; color: #bf94ff; }
+    ul { margin: 0.5rem 0; padding-left: 1.25rem; }
+    ul li { margin: 0.35rem 0; }
+    a { color: #a970ff; }
+    code, .mono { font-family: ui-monospace, monospace; font-size: 0.9em; }
+    .logs-section {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #464649;
+    }
+    #logView {
+      width: 100%;
+      min-height: 180px;
+      max-height: 320px;
+      box-sizing: border-box;
+      margin-top: 10px;
+      padding: 10px;
+      font-size: 12px;
+      background: #18181b;
+      color: #efeff1;
+      border: 1px solid #464649;
+      border-radius: 6px;
+      resize: vertical;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    label.log-toggle { display: flex; align-items: center; gap: 8px; margin-top: 8px; cursor: pointer; }
+    .log-hint { font-size: 12px; color: #adadb8; margin-top: 10px; }
+    .log-hint ul { margin: 6px 0 0; padding-left: 1.2rem; }
+    button.clear-log {
+      margin-top: 10px;
+      padding: 6px 12px;
+      border: 1px solid #464649;
+      border-radius: 4px;
+      background: #2f2f35;
+      color: #efeff1;
+      cursor: pointer;
+    }
+    button.clear-log:hover { background: #3a3a42; }
+  </style>
+</head>
+<body>
+  <h1><a href="https://www.twitch.tv/" target="_blank" rel="noopener noreferrer">Twitch</a> Bonus Auto-Collector</h1>
+
+  <h2>Функционал</h2>
+  <p>
+    В панели расширения три независимые опции (на всех вкладках <span class="mono">*.twitch.tv</span>):
+  </p>
+  <ul>
+    <li><strong>Автоматический сбор бонусов</strong> — клик по кнопке канальных баллов и повторная проверка не реже чем раз в 30 секунд.</li>
+    <li><strong>Выключить звук вкладки</strong> — приглушение вкладки браузера (не ползунок только в плеере).</li>
+    <li><strong>Минимальное качество видео</strong> — при включении сразу выставляется минимальное доступное качество, затем каждые <strong>5 минут</strong> проверяется, что по-прежнему выбран минимум (зависит от вёрстки Twitch). При <strong>выключении</strong> на каждой открытой вкладке Twitch <strong>один раз</strong> включается <strong>автоматическое качество</strong> (Авто); периодических проверок после этого нет.</li>
+  </ul>
+  <p>
+    Настройки общие для всех открытых вкладок Twitch и синхронизируются через локальное хранилище браузера.
+  </p>
+
+  <h2>Разрешения</h2>
+  <p>
+    <strong>storage</strong> — сохранение трёх переключателей (бонусы, звук вкладки, качество), флага сбора логов и записей логов только на вашем устройстве.
+    <strong>tabs</strong> — приглушение и снятие приглушения вкладки (<code>chrome.tabs.update … muted</code>), без доступа к содержимому страниц вне сценария расширения.
+  </p>
+
+  <h2>Приватность</h2>
+  <p>
+    Данные не отправляются на серверы автора. Расширение работает локально в Chromium-браузере.
+  </p>
+
+  <h2>Ограничения</h2>
+  <p>
+    Работа только на <span class="mono">*.twitch.tv</span>. Разметка сайта может измениться — тогда часть функций временно перестанет работать.
+    Язык интерфейса Twitch (RU/EN) влияет на подписи элементов; при блокировке чата или скриптов поведение может отличаться.
+  </p>
+
+  <h2>Ошибки и предложения</h2>
+  <p>
+    При обнаружении ошибок или с идеями по доработке пишите на почту:
+    <a href="mailto:demyanenkomaks0@gmail.com">demyanenkomaks0@gmail.com</a> (автор расширения).
+  </p>
+
+  <div class="logs-section">
+    <h2>Сбор логов</h2>
+    <label class="log-toggle">
+      <input type="checkbox" id="logCollectionEnabled">
+      Включить запись событий в лог
+    </label>
+    <textarea id="logView" readonly aria-label="Журнал событий"></textarea>
+    <button type="button" class="clear-log" id="clearLog">Очистить лог</button>
+  </div>
+
+  <script src="about.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Twitch Bonus Auto-Collector",
+  "version": "1.0",
+  "description": "Automatically collects Twitch channel point bonuses",
+  "icons": {
+    "16": "assets/icons/icon.png",
+    "32": "assets/icons/icon.png",
+    "48": "assets/icons/icon.png",
+    "128": "assets/icons/icon.png"
+  },
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["*://*.twitch.tv/*"],
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Twitch Bonus Auto-Collector",
+    "default_icon": {
+      "16": "assets/icons/icon.png",
+      "32": "assets/icons/icon.png",
+      "48": "assets/icons/icon.png",
+      "128": "assets/icons/icon.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.twitch.tv/*"],
+      "js": ["src/content/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twitch Bonus Auto-Collector</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      margin: 12px 14px;
+      min-width: 260px;
+      color: #efeff1;
+      background: #18181b;
+    }
+    label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px; }
+    label + label { margin-top: 10px; }
+    .group { margin-top: 14px; padding-top: 12px; border-top: 1px solid #3a3a3d; }
+    .group-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: #adadb8; margin-bottom: 8px; }
+    button {
+      margin-top: 14px;
+      width: 100%;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 4px;
+      background: #9147ff;
+      color: #fff;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover { background: #772ce8; }
+    .hint { margin-top: 10px; font-size: 11px; color: #adadb8; line-height: 1.35; }
+  </style>
+</head>
+<body>
+  <label>
+    <input type="checkbox" id="autoCollect">
+    Автоматический сбор бонусов
+  </label>
+  <p class="hint">Только клик по бонусу и повтор раз в 30 с.</p>
+
+  <div class="group">
+    <div class="group-title">Плеер на вкладке Twitch</div>
+    <label>
+      <input type="checkbox" id="tabMute">
+      Выключить звук во вкладках
+    </label>
+    <label>
+      <input type="checkbox" id="lowQuality">
+      Минимальное качество видео
+    </label>
+  </div>
+
+  <button type="button" id="openAbout">Справка</button>
+  <script src="popup.js"></script>
+</body>
+</html>
